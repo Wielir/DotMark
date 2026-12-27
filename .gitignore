@@ -1,0 +1,44 @@
+# Gradle, Kotlin & Android build artifacts
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+*.log
+
+# AI agent & local memory files
+AGENTS.md
+AGENT.md
+agent.md
+memory/
+docs/superpowers/
+
+# Original APK & reverse-engineering artifacts
+*.apk
+*.aab
+*.apks
+*.xapk
+*.dex
+*.hbc
+index.android.bundle
+resources.arsc
+*edumobile*
+com.edumobile3*
+orig/
+original/
+decompiled/
+unpacked/
+jadx/
+apktool/
+
+# Local backups & credentials
+*.bundle
+*token*.txt
