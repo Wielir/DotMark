@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome dot-matrix D• glyph for themed icons -->
+    <!-- Row 1 (y=35) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,35m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M42.5,35m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M52,35m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Row 2 (y=44.5) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,44.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M61.5,44.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Row 3 (y=54) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,54m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M61.5,54m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Row 4 (y=63.5) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,63.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M61.5,63.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Row 5 (y=73) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,73m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M42.5,73m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M52,73m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Accent dot -->
+    <path android:fillColor="#FFFFFF" android:pathData="M74.5,73m-4.3,0a4.3,4.3 0 1,0 8.6,0a4.3,4.3 0 1,0 -8.6,0" />
+</vector>
