@@ -1,0 +1,19 @@
+{
+  "name": "DotMark — Android-клиент NetSchool",
+  "short_name": "DotMark",
+  "description": "Минималистичный Android-клиент школьного дневника NetSchool (Сетевой Город) в эстетике Nothing OS без трекеров и телеметрии.",
+  "start_url": "/DotMark/",
+  "scope": "/DotMark/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/DotMark/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

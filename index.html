@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Search Console: paste meta verification tag here -->
+  <title>DotMark — Android-клиент NetSchool (Сетевой Город) в стиле Nothing OS</title>
+  <meta name="description" content="DotMark — бесплатный open-source Android-клиент для NetSchool (Сетевой Город. Образование, IR-Tech) в эстетике Nothing OS. 120 Гц, 0 трекеров и телеметрии, привязка учебников и готовые ИИ-промпты для ДЗ, калькулятор оценок по четвертям.">
+  <meta name="keywords" content="DotMark, NetSchool, Сетевой Город, Сетевой Город Образование, Android клиент, школьный дневник, Nothing OS, без трекеров, ИИ промпт ДЗ, open source, APK, IR-Tech">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Wielir">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://wielir.github.io/DotMark/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- Open Graph / Telegram / VK / Google -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="DotMark">
+  <meta property="og:title" content="DotMark — Android-клиент NetSchool (Сетевой Город) в стиле Nothing OS">
+  <meta property="og:description" content="Чистый, быстрый и приватный клиент школьного дневника NetSchool (IR-Tech): 0 трекеров, учебники и ИИ-промпты для ДЗ, дневник 120 Гц, итоги по четвертям.">
+  <meta property="og:url" content="https://wielir.github.io/DotMark/">
+  <meta property="og:image" content="https://wielir.github.io/DotMark/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DotMark — минималистичный Android-клиент NetSchool в стиле Nothing OS">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DotMark — Android-клиент NetSchool в стиле Nothing OS">
+  <meta name="twitter:description" content="Open-source клиент NetSchool (IR-Tech): 0 трекеров, 120 Гц, привязка учебников и ИИ-промпты по долгому нажатию на ДЗ.">
+  <meta name="twitter:image" content="https://wielir.github.io/DotMark/assets/og-image.png">
+
+  <!-- Open-source fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DotMark",
+    "alternateName": "DOTMARK •",
+    "applicationCategory": "EducationApplication",
+    "operatingSystem": "Android 8.0+",
+    "softwareVersion": "1.0.0",
+    "inLanguage": "ru",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/Wielir/DotMark/blob/main/LICENSE",
+    "description": "Минималистичный open-source Android-клиент школьного дневника NetSchool (Сетевой Город. Образование, IR-Tech) в эстетике Nothing OS с нулевой телеметрией, привязкой учебников и генерацией ИИ-промптов для домашних заданий.",
+    "url": "https://wielir.github.io/DotMark/",
+    "codeRepository": "https://github.com/Wielir/DotMark",
+    "downloadUrl": "https://github.com/Wielir/DotMark/releases/download/v1.0.0/DotMark-v1.0.0.apk",
+    "releaseNotes": "https://github.com/Wielir/DotMark/releases/tag/v1.0.0",
+    "image": "https://wielir.github.io/DotMark/assets/og-image.png",
+    "screenshot": [
+      "https://wielir.github.io/DotMark/assets/slide-1.webp",
+      "https://wielir.github.io/DotMark/assets/slide-2.webp",
+      "https://wielir.github.io/DotMark/assets/slide-3.webp",
+      "https://wielir.github.io/DotMark/assets/slide-4.webp",
+      "https://wielir.github.io/DotMark/assets/slide-5.webp"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Wielir",
+      "url": "https://github.com/Wielir"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Какие электронные дневники поддерживает DotMark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Сейчас DotMark поддерживает только NetSchool / «Сетевой Город. Образование» (IR-Tech). Если нужен МЭШ, Дневник.ру, ЭлЖур или Барс — можно создать Issue в репозитории GitHub и указать название платформы и регион."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Есть ли в DotMark реклама, трекеры или скрытая телеметрия?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. В DotMark 0 рекламных трекеров, нет Google Firebase, Installations, DataTransport, Clearcut и ML Kit Firelog, нет пингов clients3.google.com/generate_204, VPN-чекеров и проверки установленных мессенджеров. Трафик идёт напрямую на серверы IR-Tech и выбранной школы."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как работает копирование промпта для ИИ из домашнего задания?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В разделе «Учебники» можно привязать один или несколько учебников к каждому предмету. Затем при долгом нажатии на любое домашнее задание в «Событиях» или «Дневнике» открывается меню с кнопкой «Скопировать ИИ-промпт», куда автоматически подставляются предмет, учебник и текст задания. Шаблон промпта настраивается."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Безопасно ли входить в аккаунт через DotMark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Исходный код полностью открыт под лицензией GNU GPL-3.0. Токены авторизации сохраняются в зашифрованном хранилище EncryptedSharedPreferences на самом устройстве, поддерживаются вход по PIN-коду и биометрии. Также доступен Демо-режим для просмотра интерфейса без авторизации."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как установить и проверить APK-файл DotMark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Скачайте DotMark-v1.0.0.apk из раздела Releases на GitHub (поддерживается Android 8.0 и выше). При желании целостность файла можно сверить по опубликованной контрольной сумме SHA-256 или собрать приложение самостоятельно из исходников с JDK 21 и Android SDK 35."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0e0e10;
+      --surface-elevated: #141417;
+      --border: #26262a;
+      --border-strong: #3a3a40;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #d71921;
+      --accent-hover: #ef232c;
+      --ok: #22c55e;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-dot: "DotGothic16", "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(0, 0, 0, 0.78);
+      border-bottom: 1px solid rgba(38, 38, 42, 0.85);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-dot);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 12px rgba(215, 25, 33, 0.65);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: #666670; background: #1c1c20; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(17, 17, 20, 0.9);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .eyebrow .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 820px;
+      font-size: clamp(36px, 6.2vw, 66px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    h1 .dot-word {
+      font-family: var(--font-dot);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+    .lead {
+      margin: 0 auto 30px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .checksum {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(14, 14, 16, 0.85);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dim);
+      max-width: 100%;
+      word-break: break-all;
+    }
+    .checksum strong { color: var(--muted); font-weight: 500; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .slide-card {
+      margin: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      scroll-snap-align: start;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .slide-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .slide-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .slide-card figcaption {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(14, 14, 16, 0.92);
+    }
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(14, 14, 16, 0.92);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: #121215;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.center, th.center { text-align: center; }
+    .badge-ok {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .badge-no {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(215, 25, 33, 0.14);
+      border: 1px solid rgba(215, 25, 33, 0.35);
+    }
+
+    /* Callout */
+    .callout {
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: rgba(14, 14, 16, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .callout p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 700px;
+    }
+    .callout h3 { margin: 0; font-size: 18px; }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(14, 14, 16, 0.92);
+      padding: 4px 20px;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--dim);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .disclaimer {
+      max-width: 680px;
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: #18181b;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+    }
+
+    @media (max-width: 960px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav a.hide-sm { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 36px; }
+      section { padding: 40px 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(5, 76vw); }
+      .nav { gap: 12px; }
+      .header-inner { height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="DotMark — на главную">
+        <span>DOTMARK</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a class="hide-sm" href="#features">Возможности</a>
+        <a class="hide-sm" href="#screenshots">Скриншоты</a>
+        <a class="hide-sm" href="#privacy">Приватность</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Wielir/DotMark/releases/download/v1.0.0/DotMark-v1.0.0.apk">Скачать APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>OPEN SOURCE · GPL-3.0 · ANDROID 8.0+ · 0 ТРЕКЕРОВ</span>
+        </div>
+        <h1>
+          <span class="dot-word">DOTMARK</span> — чистый клиент NetSchool в стиле Nothing OS
+        </h1>
+        <p class="lead">
+          Минималистичный нативный Android-клиент для школьного дневника <strong>«Сетевой Город. Образование» (IR-Tech)</strong>:
+          плавные 120 Гц, OLED-монохром, привязка учебников, готовые ИИ-промпты для домашки и ноль лишней телеметрии.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Wielir/DotMark/releases/download/v1.0.0/DotMark-v1.0.0.apk">
+            Скачать DotMark v1.0.0 APK
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Wielir/DotMark">
+            Исходный код на GitHub
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Wielir/DotMark/releases">
+            Все релизы
+          </a>
+        </div>
+        <div class="checksum" title="Контрольная сумма SHA-256 для DotMark-v1.0.0.apk">
+          <strong>SHA-256:</strong>
+          <span>0c095aa3f15c3b39d93153b69695c66ac3f2d73416e3ba9479cfcbfd11187689</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Интерфейс</span>
+          <h2 id="screenshots-title">Как выглядит DotMark</h2>
+          <p class="section-desc">Пять карточек с ключевыми возможностями клиента — OLED-чёрный фон, акцент <code>#D71921</code> и строгая точечная эстетика.</p>
+        </div>
+        <div class="gallery">
+          <figure class="slide-card">
+            <img src="./assets/slide-1.webp" width="720" height="960" loading="eager" decoding="async" alt="DotMark — обложка нового Android-клиента NetSchool в стиле Nothing OS">
+            <figcaption>01 / Обзор DotMark</figcaption>
+          </figure>
+          <figure class="slide-card">
+            <img src="./assets/slide-2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Привязка учебников к предметам и копирование готового ИИ-промпта для домашнего задания">
+            <figcaption>02 / Учебники и ИИ-промпты</figcaption>
+          </figure>
+          <figure class="slide-card">
+            <img src="./assets/slide-3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Приватность DotMark: 0 трекеров и отсутствие телеметрии Firebase">
+            <figcaption>03 / Ноль трекеров</figcaption>
+          </figure>
+          <figure class="slide-card">
+            <img src="./assets/slide-4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Дневник 120 Гц, фильтры событий, итоги по четвертям и сохранение вложений">
+            <figcaption>04 / Скорость и функции</figcaption>
+          </figure>
+          <figure class="slide-card">
+            <img src="./assets/slide-5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Скачать DotMark на GitHub: ссылка на открытый репозиторий Wielir/DotMark">
+            <figcaption>05 / Скачать с GitHub</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Возможности</span>
+          <h2 id="features-title">Всё нужное — без визуального шума</h2>
+          <p class="section-desc">Написано на Kotlin + Jetpack Compose с локальным кэшем Room и поддержкой экранов 120 Гц.</p>
+        </div>
+        <div class="features-grid">
+          <article class="card">
+            <span class="card-index">01</span>
+            <h3>Учебники и ИИ-промпты</h3>
+            <p>Привяжи один или несколько учебников к каждому предмету. Зажми любое ДЗ — и скопируй готовый промпт для ИИ с предметом, учебником и заданием.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">02</span>
+            <h3>События и гибкий фильтр</h3>
+            <p>Лента оценок, ДЗ и итогов с быстрыми чипами и расширенным фильтром: типы событий, период, сортировка, выбор предметов и скрытие пустых заглушек.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">03</span>
+            <h3>Дневник и вложения</h3>
+            <p>Режимы День / Неделя, основные уроки и внеурочная деятельность, карточка урока с темой и учителем, сохранение файлов в <code>Загрузки/DotMark</code>.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">04</span>
+            <h3>Итоги по четвертям</h3>
+            <p>Строгое разделение оценок по четвертям и за год, средний балл по каждому предмету и калькулятор «сколько пятёрок нужно до цели».</p>
+          </article>
+          <article class="card">
+            <span class="card-index">05</span>
+            <h3>Почта и объявления</h3>
+            <p>Полноценные папки Входящие, Отправленные, Черновики и Удалённые: чтение писем, ответ, восстановление и работа со всеми вложениями.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">06</span>
+            <h3>Офлайн, защита и демо</h3>
+            <p>Кэш в Room, шифрование токенов в <code>EncryptedSharedPreferences</code>, вход по PIN и биометрии, уведомления через WorkManager и встроенный Демо-режим.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Приватность</span>
+          <h2 id="privacy-title">Ноль трекеров и ноль скрытой телеметрии</h2>
+          <p class="section-desc">Весь сетевой трафик DotMark идёт напрямую на серверы авторизации (<code>mobile.ir-tech.ru</code>, <code>identity.ir-tech.ru</code>) и выбранный региональный сервер школы.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th class="center">DotMark</th>
+                <th class="center">Официальный клиент</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Рекламные трекеры</td>
+                <td class="center"><span class="badge-ok">0</span></td>
+                <td class="center"><span class="badge-ok">0</span></td>
+              </tr>
+              <tr>
+                <td>Google Firebase / Installations / DataTransport / Clearcut / ML Kit Firelog</td>
+                <td class="center"><span class="badge-ok">Нет</span></td>
+                <td class="center"><span class="badge-no">Да</span></td>
+              </tr>
+              <tr>
+                <td>Пинги <code>clients3.google.com/generate_204</code></td>
+                <td class="center"><span class="badge-ok">Нет</span></td>
+                <td class="center"><span class="badge-no">Да</span></td>
+              </tr>
+              <tr>
+                <td>VPN-чекер и проверка мессенджеров (Telegram, MAX)</td>
+                <td class="center"><span class="badge-ok">Нет</span></td>
+                <td class="center"><span class="badge-no">Да</span></td>
+              </tr>
+              <tr>
+                <td>Сторонние сетевые запросы</td>
+                <td class="center"><span class="badge-ok">Нет</span></td>
+                <td class="center"><span class="badge-no">Да</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" aria-labelledby="platforms-title">
+      <div class="container">
+        <div class="callout">
+          <div>
+            <h3 id="platforms-title">Поддерживается NetSchool / «Сетевой Город. Образование» (IR-Tech)</h3>
+            <p>Нужен другой электронный дневник — МЭШ, Дневник.ру, ЭлЖур или Барс? Создай Issue на GitHub и укажи название платформы и регион.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/Wielir/DotMark/issues">Предложить платформу</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">FAQ</span>
+          <h2 id="faq-title">Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Какие электронные дневники поддерживает DotMark?</summary>
+            <p>Сейчас DotMark поддерживает только NetSchool / «Сетевой Город. Образование» (IR-Tech). Если нужен МЭШ, Дневник.ру, ЭлЖур или Барс — можно создать Issue в репозитории GitHub и указать название платформы и регион.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Есть ли в DotMark реклама, трекеры или скрытая телеметрия?</summary>
+            <p>Нет. В DotMark 0 рекламных трекеров, нет Google Firebase, Installations, DataTransport, Clearcut и ML Kit Firelog, нет пингов <code>clients3.google.com/generate_204</code>, VPN-чекеров и проверки установленных мессенджеров. Трафик идёт напрямую на серверы IR-Tech и выбранной школы.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как работает копирование промпта для ИИ из домашнего задания?</summary>
+            <p>В разделе «Учебники» можно привязать один или несколько учебников к каждому предмету. Затем при долгом нажатии на любое домашнее задание в «Событиях» или «Дневнике» открывается меню с кнопкой «Скопировать ИИ-промпт», куда автоматически подставляются предмет, учебник и текст задания. Шаблон промпта настраивается.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Безопасно ли входить в аккаунт через DotMark?</summary>
+            <p>Исходный код полностью открыт под лицензией GNU GPL-3.0. Токены авторизации сохраняются в зашифрованном хранилище <code>EncryptedSharedPreferences</code> на самом устройстве, поддерживаются вход по PIN-коду и биометрии. Также доступен Демо-режим для просмотра интерфейса без авторизации.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как установить и проверить APK-файл DotMark?</summary>
+            <p>Скачайте <code>DotMark-v1.0.0.apk</code> из раздела Releases на GitHub (поддерживается Android 8.0 и выше). При желании целостность файла можно сверить по опубликованной контрольной сумме SHA-256 или собрать приложение самостоятельно из исходников с JDK 21 и Android SDK 35.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="font-size: 18px;">
+          <span>DOTMARK</span><span class="brand-dot" aria-hidden="true"></span>
+        </div>
+        <p class="disclaimer">
+          DotMark — независимый неофициальный open-source клиент под лицензией GNU GPL-3.0.
+          Проект не связан с АО «ИРТех» или правообладателями платформенных решений.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Wielir/DotMark">GitHub</a>
+        <a href="https://github.com/Wielir/DotMark/releases/tag/v1.0.0">Релиз v1.0.0</a>
+        <a href="https://github.com/Wielir/DotMark/issues">Issues</a>
+        <a href="https://github.com/Wielir/DotMark/blob/main/LICENSE">Лицензия GPL-3.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
